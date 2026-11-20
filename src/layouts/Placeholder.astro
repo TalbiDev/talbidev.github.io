@@ -1,0 +1,17 @@
+---
+import Base from './Base.astro';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  title: string;
+  locale: Locale;
+  path: string;
+  locales: readonly Locale[];
+}
+
+const props = Astro.props;
+---
+<Base {...props}>
+  <h1>{props.title}</h1>
+  <p>TODO-6e-4 : contenu provisoire, à rédiger à l'étape 6e-4.</p>
+</Base>

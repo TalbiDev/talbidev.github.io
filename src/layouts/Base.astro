@@ -1,0 +1,81 @@
+---
+import {
+  DEFAULT_LOCALE,
+  LOCALE_NAMES,
+  localizedPath,
+  sortLocales,
+  type Locale,
+} from '../i18n/locales';
+
+interface Props {
+  title: string;
+  locale: Locale;
+  /** Chemin de la page sans préfixe de langue, avec barre finale (ex. `/apps/recibo/`). */
+  path: string;
+  /** Langues dans lesquelles cette page existe (doit contenir `en`, cible de x-default). */
+  locales: readonly Locale[];
+}
+
+const { title, locale, path, locales } = Astro.props;
+const available = sortLocales(locales);
+if (!available.includes(DEFAULT_LOCALE)) {
+  throw new Error(`Page ${path} sans version anglaise : x-default impossible.`);
+}
+if (!available.includes(locale)) {
+  throw new Error(`Page ${path} générée en ${locale}, absente de ses langues.`);
+}
+const abs = (l: Locale) => new URL(localizedPath(l, path), Astro.site).href;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="canonical" href={abs(locale)} />
+    {available.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(DEFAULT_LOCALE)} />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 48rem;
+        padding: 1rem;
+      }
+      .lang-switcher ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="lang-switcher" aria-label="Language">
+        <ul>
+          {
+            available.map((l) => (
+              <li>
+                {l === locale ? (
+                  <span lang={l} aria-current="page">{LOCALE_NAMES[l]}</span>
+                ) : (
+                  <a href={localizedPath(l, path)} hreflang={l} lang={l}>{LOCALE_NAMES[l]}</a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
