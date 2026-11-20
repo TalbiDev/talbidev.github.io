@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import Placeholder from '../../../../../layouts/Placeholder.astro';
+import Legal from '../../../../../layouts/Legal.astro';
 import { localeParam, type Locale } from '../../../../../i18n/locales';
 
 // Texte juridique : langues de legalLanguages seulement (plan 6e, décision 12).
@@ -17,9 +17,4 @@ export const getStaticPaths = (async () => {
 
 const { app, locale } = Astro.props as { app: CollectionEntry<'apps'>; locale: Locale };
 ---
-<Placeholder
-  title={`${app.data.name} – Account deletion`}
-  locale={locale}
-  path={`/apps/${app.data.slug}/delete-account/`}
-  locales={app.data.legalLanguages}
-/>
+<Legal slug={app.data.slug} kind="delete-account" locale={locale} locales={app.data.legalLanguages} />
