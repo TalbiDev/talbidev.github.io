@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Placeholder from '../../../layouts/Placeholder.astro';
+import Base from '../../../layouts/Base.astro';
 import { SITE_LOCALES, localeParam, type Locale } from '../../../i18n/locales';
 
 export const getStaticPaths = (() =>
@@ -10,5 +10,32 @@ export const getStaticPaths = (() =>
   }))) satisfies GetStaticPaths;
 
 const { locale } = Astro.props as { locale: Locale };
+
+const CONTACT = 'contact@tdevapps.com';
+const SUPPORT = 'support@tdevapps.com';
+const PRIVACY = 'privacy@tdevapps.com';
+
+const TEXT = {
+  en: {
+    title: 'Contact',
+    intro: 'To contact T.Dev, write to',
+    support: 'Help with an app:',
+    privacy: 'Privacy questions:',
+  },
+  fr: {
+    title: 'Contact',
+    intro: 'Pour contacter T.Dev, écrivez à',
+    support: "Aide sur une application :",
+    privacy: 'Questions de confidentialité :',
+  },
+} as const;
+const t = TEXT[locale as keyof typeof TEXT];
 ---
-<Placeholder title="Contact" locale={locale} path="/contact/" locales={SITE_LOCALES} />
+<Base title={`${t.title} – T.Dev`} locale={locale} path="/contact/" locales={SITE_LOCALES}>
+  <h1>{t.title}</h1>
+  <p>{t.intro} <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+  <ul>
+    <li>{t.support} <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a></li>
+    <li>{t.privacy} <a href={`mailto:${PRIVACY}`}>{PRIVACY}</a></li>
+  </ul>
+</Base>
