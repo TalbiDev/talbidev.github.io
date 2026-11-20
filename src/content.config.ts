@@ -18,4 +18,13 @@ const apps = defineCollection({
   }),
 });
 
-export const collections = { apps };
+// Textes juridiques, repris mot pour mot des dépôts recibo-privacy et recibo-delete-account
+// (plan 6e, décisions 11 et 12). Id : <slug>/<privacy|delete-account>/<langue>.
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string().min(1),
+  }),
+});
+
+export const collections = { apps, legal };
