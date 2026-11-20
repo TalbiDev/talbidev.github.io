@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Placeholder from '../../../../layouts/Placeholder.astro';
+import { localeParam, type Locale } from '../../../../i18n/locales';
+
+// Une page par app et par langue de sa page de détail (champ languages).
+export const getStaticPaths = (async () => {
+  const apps = await getCollection('apps');
+  return apps.flatMap((app) =>
+    app.data.languages.map((locale) => ({
+      params: { locale: localeParam(locale), app: app.data.slug },
+      props: { app, locale },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+const { app, locale } = Astro.props as { app: CollectionEntry<'apps'>; locale: Locale };
+---
+<Placeholder
+  title={app.data.name}
+  locale={locale}
+  path={`/apps/${app.data.slug}/`}
+  locales={app.data.languages}
+/>

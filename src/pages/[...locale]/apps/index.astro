@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Placeholder from '../../../layouts/Placeholder.astro';
+import { SITE_LOCALES, localeParam, type Locale } from '../../../i18n/locales';
+
+export const getStaticPaths = (() =>
+  SITE_LOCALES.map((locale) => ({
+    params: { locale: localeParam(locale) },
+    props: { locale },
+  }))) satisfies GetStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+---
+<Placeholder title="Apps" locale={locale} path="/apps/" locales={SITE_LOCALES} />

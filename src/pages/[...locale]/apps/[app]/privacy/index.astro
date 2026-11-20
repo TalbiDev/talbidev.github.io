@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Placeholder from '../../../../../layouts/Placeholder.astro';
+import { localeParam, type Locale } from '../../../../../i18n/locales';
+
+// Texte juridique : langues de legalLanguages seulement (plan 6e, décision 12).
+export const getStaticPaths = (async () => {
+  const apps = await getCollection('apps');
+  return apps.flatMap((app) =>
+    app.data.legalLanguages.map((locale) => ({
+      params: { locale: localeParam(locale), app: app.data.slug },
+      props: { app, locale },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+const { app, locale } = Astro.props as { app: CollectionEntry<'apps'>; locale: Locale };
+---
+<Placeholder
+  title={`${app.data.name} – Privacy policy`}
+  locale={locale}
+  path={`/apps/${app.data.slug}/privacy/`}
+  locales={app.data.legalLanguages}
+/>
