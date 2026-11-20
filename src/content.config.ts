@@ -27,4 +27,15 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { apps, legal };
+// Textes des fiches Play, repris tels quels de context/fiches-play.md (dépôt Recibo) :
+// en <- en-US, fr <- fr-FR, es <- es-419, pt <- pt-BR. Id : <slug>/<langue>.
+const listings = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/listings' }),
+  schema: z.object({
+    title: z.string().min(1),
+    shortDescription: z.string().min(1),
+    fullDescription: z.string().min(1),
+  }),
+});
+
+export const collections = { apps, legal, listings };

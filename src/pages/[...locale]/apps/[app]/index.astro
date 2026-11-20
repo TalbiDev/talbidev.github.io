@@ -1,8 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
-import Placeholder from '../../../../layouts/Placeholder.astro';
-import { localeParam, type Locale } from '../../../../i18n/locales';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import { DEFAULT_LOCALE, localeParam, localizedPath, type Locale } from '../../../../i18n/locales';
+import { UI } from '../../../../i18n/ui';
 
 // Une page par app et par langue de sa page de détail (champ languages).
 export const getStaticPaths = (async () => {
@@ -16,10 +17,35 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { app, locale } = Astro.props as { app: CollectionEntry<'apps'>; locale: Locale };
+const slug = app.data.slug;
+const listing = await getEntry('listings', `${slug}/${locale}`);
+if (!listing) {
+  throw new Error(`Fiche absente : src/content/listings/${slug}/${locale}.json`);
+}
+const { title, shortDescription, fullDescription } = listing.data;
+const ui = UI[locale];
+// Textes juridiques en en et fr seulement (décision 12) : es et pt renvoient vers l'anglais.
+const legalLocale: Locale = app.data.legalLanguages.includes(locale) ? locale : DEFAULT_LOCALE;
+const legalSuffix = legalLocale === locale ? '' : ui.legalInEnglish;
+const blocks = fullDescription.split('\n\n');
 ---
-<Placeholder
-  title={app.data.name}
-  locale={locale}
-  path={`/apps/${app.data.slug}/`}
-  locales={app.data.languages}
-/>
+<Base title={title} locale={locale} path={`/apps/${slug}/`} locales={app.data.languages}>
+  <h1>{title}</h1>
+  <p><strong>{shortDescription}</strong></p>
+  <p><a href={app.data.playUrl}>{ui.getOnPlay}</a></p>
+  {blocks.map((b) => <p class="listing">{b}</p>)}
+  <ul>
+    <li>
+      <a href={localizedPath(legalLocale, `/apps/${slug}/privacy/`)} hreflang={legalLocale}>{ui.privacy}</a>{legalSuffix}
+    </li>
+    <li>
+      <a href={localizedPath(legalLocale, `/apps/${slug}/delete-account/`)} hreflang={legalLocale}>{ui.deleteAccount}</a>{legalSuffix}
+    </li>
+  </ul>
+</Base>
+
+<style>
+  .listing {
+    white-space: pre-line;
+  }
+</style>
