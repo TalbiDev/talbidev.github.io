@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Placeholder from '../../../layouts/Placeholder.astro';
-import { SITE_LOCALES, localeParam, type Locale } from '../../../i18n/locales';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import AppCard from '../../../components/AppCard.astro';
+import { SITE_LOCALES, localeParam } from '../../../i18n/locales';
 
 export const getStaticPaths = (() =>
   SITE_LOCALES.map((locale) => ({
@@ -9,6 +11,26 @@ export const getStaticPaths = (() =>
     props: { locale },
   }))) satisfies GetStaticPaths;
 
-const { locale } = Astro.props as { locale: Locale };
+const { locale } = Astro.props as { locale: 'en' | 'fr' };
+
+const TEXT = {
+  en: {
+    title: 'Apps – T.Dev',
+    heading: 'Apps',
+    description: 'The apps published by T.Dev.',
+    more: 'About',
+  },
+  fr: {
+    title: 'Applications – T.Dev',
+    heading: 'Applications',
+    description: 'Les applications publiées par T.Dev.',
+    more: 'Découvrir',
+  },
+} as const;
+const t = TEXT[locale];
+const apps = await getCollection('apps');
 ---
-<Placeholder title="Apps" description="TODO-6e-4" locale={locale} path="/apps/" locales={SITE_LOCALES} />
+<Base title={t.title} description={t.description} locale={locale} path="/apps/" locales={SITE_LOCALES}>
+  <h1>{t.heading}</h1>
+  {apps.map((app) => <AppCard app={app} locale={locale} more={t.more} />)}
+</Base>

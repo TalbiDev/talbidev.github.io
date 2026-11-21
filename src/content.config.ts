@@ -15,6 +15,8 @@ const apps = defineCollection({
     languages: z.array(locale).nonempty().refine((l) => l.includes('en'), 'en obligatoire'),
     // Langues des textes juridiques (politique, suppression de compte) : décision 12.
     legalLanguages: z.array(locale).nonempty().refine((l) => l.includes('en'), 'en obligatoire'),
+    // Pastilles de la carte (accueil, /apps/), par langue du site (plan 6e, décision 18).
+    badges: z.object({ en: z.array(z.string().min(1)), fr: z.array(z.string().min(1)) }),
   }),
 });
 

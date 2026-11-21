@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Placeholder from '../../layouts/Placeholder.astro';
-import { SITE_LOCALES, localeParam, type Locale } from '../../i18n/locales';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import { SITE_LOCALES, localeParam, localizedPath } from '../../i18n/locales';
 
 export const getStaticPaths = (() =>
   SITE_LOCALES.map((locale) => ({
@@ -9,6 +11,41 @@ export const getStaticPaths = (() =>
     props: { locale },
   }))) satisfies GetStaticPaths;
 
-const { locale } = Astro.props as { locale: Locale };
+const { locale } = Astro.props as { locale: 'en' | 'fr' };
+
+const TEXT = {
+  en: {
+    title: 'T.Dev — Mobile apps',
+    description: 'Android apps by T.Dev, including Recibo, a receipt scanner and expense tracker.',
+    intro: 'T.Dev is a mobile app studio.',
+    tagline: 'Simple, reliable Android apps.',
+    apps: 'Apps',
+    more: 'About',
+    allApps: 'All apps',
+    contact: 'Contact',
+  },
+  fr: {
+    title: 'T.Dev — Applications mobiles',
+    description:
+      'Applications Android de T.Dev, dont Recibo, un scanner de reçus et une application de suivi des dépenses.',
+    intro: "T.Dev est un studio d'applications mobiles.",
+    tagline: 'Des applications Android simples et fiables.',
+    apps: 'Applications',
+    more: 'Découvrir',
+    allApps: 'Toutes les applications',
+    contact: 'Contact',
+  },
+} as const;
+const t = TEXT[locale];
+const apps = await getCollection('apps');
 ---
-<Placeholder title="T.Dev" description="TODO-6e-4" locale={locale} path="/" locales={SITE_LOCALES} />
+<Base title={t.title} description={t.description} locale={locale} path="/" locales={SITE_LOCALES}>
+  <h1>T.Dev</h1>
+  <p>{t.intro}</p>
+  <p>{t.tagline}</p>
+  <h2>{t.apps}</h2>
+  {apps.map((app) => <AppCard app={app} locale={locale} more={t.more} />)}
+  <p>
+    <a href={localizedPath(locale, '/apps/')}>{t.allApps}</a>{' · '}<a href={localizedPath(locale, '/contact/')}>{t.contact}</a>
+  </p>
+</Base>

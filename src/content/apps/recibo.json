@@ -3,5 +3,9 @@
   "name": "Recibo",
   "playUrl": "https://play.google.com/store/apps/details?id=com.talbidev.recibo",
   "languages": ["en", "fr", "es", "pt"],
-  "legalLanguages": ["en", "fr"]
+  "legalLanguages": ["en", "fr"],
+  "badges": {
+    "en": ["Receipts", "Budgets", "Multi-currency", "Free"],
+    "fr": ["Reçus", "Budgets", "Multidevise", "Gratuit"]
+  }
 }
