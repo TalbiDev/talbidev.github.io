@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy — Recibo
+description: Privacy policy of the Recibo app for Android.
 ---
 
 # Privacy Policy — Recibo

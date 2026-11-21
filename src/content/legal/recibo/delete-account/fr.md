@@ -1,5 +1,6 @@
 ---
 title: Supprimer votre compte Recibo
+description: Comment supprimer votre compte Recibo, depuis l'application ou par e-mail, et ce qui est supprimé.
 ---
 # Supprimer votre compte Recibo (français)
 

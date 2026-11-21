@@ -24,6 +24,8 @@ const legal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
   schema: z.object({
     title: z.string().min(1),
+    // Meta description (plan 6e, décision 18), hors du texte juridique.
+    description: z.string().min(1),
   }),
 });
 

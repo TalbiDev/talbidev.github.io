@@ -1,5 +1,6 @@
 ---
 title: Delete your Recibo account
+description: How to delete your Recibo account, from the app or by email, and what is deleted.
 ---
 
 # Delete your Recibo account

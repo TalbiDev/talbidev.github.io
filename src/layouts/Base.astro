@@ -2,6 +2,7 @@
 import {
   DEFAULT_LOCALE,
   LOCALE_NAMES,
+  SITE_LOCALES,
   localizedPath,
   sortLocales,
   type Locale,
@@ -9,6 +10,8 @@ import {
 
 interface Props {
   title: string;
+  /** Meta description de la page (plan 6e, décision 18). */
+  description: string;
   locale: Locale;
   /** Chemin de la page sans préfixe de langue, avec barre finale (ex. `/apps/recibo/`). */
   path: string;
@@ -16,7 +19,7 @@ interface Props {
   locales: readonly Locale[];
 }
 
-const { title, locale, path, locales } = Astro.props;
+const { title, description, locale, path, locales } = Astro.props;
 const available = sortLocales(locales);
 if (!available.includes(DEFAULT_LOCALE)) {
   throw new Error(`Page ${path} sans version anglaise : x-default impossible.`);
@@ -25,6 +28,8 @@ if (!available.includes(locale)) {
   throw new Error(`Page ${path} générée en ${locale}, absente de ses langues.`);
 }
 const abs = (l: Locale) => new URL(localizedPath(l, path), Astro.site).href;
+// Accueil en en et fr seulement : les pages es et pt renvoient vers l'accueil anglais.
+const homeLocale: Locale = SITE_LOCALES.includes(locale) ? locale : DEFAULT_LOCALE;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -32,19 +37,65 @@ const abs = (l: Locale) => new URL(localizedPath(l, path), Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={abs(locale)} />
     {available.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
     <link rel="alternate" hreflang="x-default" href={abs(DEFAULT_LOCALE)} />
-    <style>
+    <style is:global>
+      /* Style Ardoise minimal (plan 6e, décision 18) : rôles de la palette Ardoise de Recibo
+         (source #46596B, tertiaire ambre #8B5000), valeurs de core/designsystem/theme/Color.kt. */
       :root {
         color-scheme: light dark;
+        --bg: #fbf9fa; /* surface */
+        --card: #f5f3f4; /* surfaceContainerLow */
+        --text: #1b1c1d; /* onSurface */
+        --muted: #43474c; /* onSurfaceVariant */
+        --border: #c3c7cc; /* outlineVariant */
+        --link: #2f4253; /* primary */
+        --accent: #603600; /* tertiary (ambre) */
+        --badge-bg: #ffdcbe; /* tertiaryFixed */
+        --badge-text: #2d1600; /* onTertiaryFixed */
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         line-height: 1.5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131315;
+          --card: #1b1c1d;
+          --text: #e4e2e3;
+          --muted: #c3c7cc;
+          --border: #43474c;
+          --link: #b5c9de;
+          --accent: #ffb871;
+          --badge-bg: #6a3c00; /* onTertiaryFixedVariant */
+          --badge-text: #ffdcbe; /* tertiaryFixed */
+        }
       }
       body {
         margin: 0 auto;
         max-width: 48rem;
         padding: 1rem;
+        background: var(--bg);
+        color: var(--text);
+      }
+      a {
+        color: var(--link);
+      }
+      a:hover,
+      a:focus-visible {
+        color: var(--accent);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .home {
+        font-weight: 700;
+        text-decoration: none;
       }
       .lang-switcher ul {
         display: flex;
@@ -54,10 +105,14 @@ const abs = (l: Locale) => new URL(localizedPath(l, path), Astro.site).href;
         margin: 0;
         padding: 0;
       }
+      .lang-switcher [aria-current] {
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
     <header>
+      <a class="home" href={localizedPath(homeLocale, '/')} hreflang={homeLocale}>T.Dev</a>
       <nav class="lang-switcher" aria-label="Language">
         <ul>
           {

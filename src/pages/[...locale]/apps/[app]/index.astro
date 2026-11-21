@@ -29,7 +29,7 @@ const legalLocale: Locale = app.data.legalLanguages.includes(locale) ? locale : 
 const legalSuffix = legalLocale === locale ? '' : ui.legalInEnglish;
 const blocks = fullDescription.split('\n\n');
 ---
-<Base title={title} locale={locale} path={`/apps/${slug}/`} locales={app.data.languages}>
+<Base title={title} description={shortDescription} locale={locale} path={`/apps/${slug}/`} locales={app.data.languages}>
   <h1>{title}</h1>
   <p><strong>{shortDescription}</strong></p>
   <p><a href={app.data.playUrl}>{ui.getOnPlay}</a></p>

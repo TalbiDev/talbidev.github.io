@@ -1,5 +1,6 @@
 ---
 title: Politique de confidentialité — Recibo
+description: Politique de confidentialité de l'application Android Recibo.
 ---
 # Politique de confidentialité (français)
 

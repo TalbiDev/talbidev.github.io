@@ -18,12 +18,14 @@ const PRIVACY = 'privacy@tdevapps.com';
 const TEXT = {
   en: {
     title: 'Contact',
+    description: 'How to contact T.Dev by email.',
     intro: 'To contact T.Dev, write to',
     support: 'Help with an app:',
     privacy: 'Privacy questions:',
   },
   fr: {
     title: 'Contact',
+    description: 'Comment contacter T.Dev par e-mail.',
     intro: 'Pour contacter T.Dev, écrivez à',
     support: "Aide sur une application :",
     privacy: 'Questions de confidentialité :',
@@ -31,7 +33,7 @@ const TEXT = {
 } as const;
 const t = TEXT[locale as keyof typeof TEXT];
 ---
-<Base title={`${t.title} – T.Dev`} locale={locale} path="/contact/" locales={SITE_LOCALES}>
+<Base title={`${t.title} – T.Dev`} description={t.description} locale={locale} path="/contact/" locales={SITE_LOCALES}>
   <h1>{t.title}</h1>
   <p>{t.intro} <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
   <ul>
