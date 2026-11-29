@@ -5,13 +5,13 @@ description: Privacy policy of the Recibo app for Android.
 
 # Privacy Policy — Recibo
 
-Last updated: 2026-11-12
+Last updated: 2026-11-29
 
-This policy describes how the Android app **Recibo** (receipt-based expense tracking), developed by T.Dev, handles your data. *Une version française suit la version anglaise.*
+This policy describes how the Android app **Recibo** (receipt-based expense tracking), developed by T.Dev, handles your data.
 
 In short: Recibo works fully offline without an account. An account (Sign in with Google) is optional and only needed to scan receipts automatically and to back up and sync your data to the cloud. When your monthly scans run out, you can choose to watch a video ad to get bonus scans: this optional feature uses Google AdMob, which collects data under Google's own terms (section 10). Apart from AdMob and the diagnostic data described in section 3, Recibo integrates no advertising or analytics SDK. We do not sell your data.
 
-**Data controller:** Said Talbi (T.Dev). Contact: [talbidev@gmail.com](mailto:talbidev@gmail.com)
+**Data controller:** Said Talbi (T.Dev). Contact: [privacy@tdevapps.com](mailto:privacy@tdevapps.com)
 
 ## 1. Data we collect
 
@@ -91,7 +91,7 @@ For any request, contact us (section 12). You may also lodge a complaint with yo
 ## 8. Deleting your account
 
 - **In the app:** Settings → Delete my account (visible when signed in). You will be asked to sign in with Google again to confirm.
-- **Without the app:** follow the instructions at <https://talbidev.github.io/recibo-delete-account/>.
+- **Without the app:** follow the instructions at <https://tdevapps.com/apps/recibo/delete-account/>.
 
 Deleting your account permanently and immediately removes your account, all your synced data, your receipt photos stored in the cloud, your scan counter and your bonus-scan records (there is no backup from which they could be restored). The extraction service's technical logs (kept for up to 7 days) and the receipt images sent to Anthropic (kept for 30 days at most) expire on their own after the deletion, as described in section 5. Data collected by Google for video ads is not held by us and is not affected: see section 10. The data on your device is not touched: to remove it too, uninstall the app or clear its data in Android's system settings (Settings → Apps → Recibo → Storage → Clear data; the in-app entry Settings → Erase this device's data opens this screen).
 
@@ -121,7 +121,4 @@ There is no limit on cloud storage today. If a limit is ever introduced, it will
 
 ## 12. Contact
 
-Questions or requests: [talbidev@gmail.com](mailto:talbidev@gmail.com)
-
----
-
+Questions or requests: [privacy@tdevapps.com](mailto:privacy@tdevapps.com)

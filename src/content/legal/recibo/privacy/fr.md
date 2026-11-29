@@ -2,15 +2,15 @@
 title: Politique de confidentialité — Recibo
 description: Politique de confidentialité de l'application Android Recibo.
 ---
-# Politique de confidentialité (français)
+# Politique de confidentialité
 
-Dernière mise à jour : 2026-11-12
+Dernière mise à jour : 2026-11-29
 
 Cette politique décrit la manière dont l'application Android **Recibo** (suivi de dépenses à partir de reçus), développée par T.Dev, traite vos données.
 
 En bref : Recibo fonctionne entièrement hors ligne, sans compte. Un compte (connexion avec Google) est facultatif : il n'est nécessaire que pour scanner automatiquement les reçus et pour sauvegarder et synchroniser vos données dans le cloud. Quand vos scans du mois sont épuisés, vous pouvez choisir de regarder une vidéo publicitaire pour obtenir des scans bonus : cette fonction facultative utilise Google AdMob, qui collecte des données selon les conditions de Google (section 10). En dehors d'AdMob et des données de diagnostic décrites en section 3, Recibo n'intègre aucun SDK de publicité ni d'analyse. Nous ne vendons pas vos données.
 
-**Responsable du traitement :** Said Talbi (T.Dev). Contact : [talbidev@gmail.com](mailto:talbidev@gmail.com)
+**Responsable du traitement :** Said Talbi (T.Dev). Contact : [privacy@tdevapps.com](mailto:privacy@tdevapps.com)
 
 ## 1. Données collectées
 
@@ -90,7 +90,7 @@ Pour toute demande, contactez-nous (section 12). Vous pouvez aussi adresser une 
 ## 8. Suppression du compte
 
 - **Dans l'application :** Réglages → Supprimer mon compte (visible lorsque vous êtes connecté). Une nouvelle connexion avec Google vous est demandée pour confirmer.
-- **Sans l'application :** suivez les instructions de <https://talbidev.github.io/recibo-delete-account/>.
+- **Sans l'application :** suivez les instructions de <https://tdevapps.com/fr/apps/recibo/delete-account/>.
 
 La suppression du compte efface définitivement et immédiatement votre compte, toutes vos données synchronisées, les photos de vos reçus stockées dans le cloud, votre compteur de scans et vos traces de scans bonus (aucune sauvegarde ne permet de les restaurer). Les journaux techniques du service d'extraction (conservés jusqu'à 7 jours) et les images de reçus transmises à Anthropic (conservées 30 jours au plus) expirent d'eux-mêmes après la suppression, comme décrit en section 5. Les données collectées par Google pour les vidéos publicitaires ne sont pas détenues par nous et ne sont pas concernées : voir la section 10. Les données de votre appareil ne sont pas touchées : pour les effacer aussi, désinstallez l'application ou effacez ses données dans les paramètres système d'Android (Paramètres → Applications → Recibo → Stockage → Effacer les données ; l'entrée Réglages → Effacer les données de cet appareil de l'application ouvre cet écran).
 
@@ -120,4 +120,4 @@ Le stockage dans le cloud n'est soumis à aucune limite aujourd'hui. Si une limi
 
 ## 12. Contact
 
-Questions ou demandes : [talbidev@gmail.com](mailto:talbidev@gmail.com)
+Questions ou demandes : [privacy@tdevapps.com](mailto:privacy@tdevapps.com)

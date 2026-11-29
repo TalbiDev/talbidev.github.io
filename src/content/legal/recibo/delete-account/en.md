@@ -5,9 +5,9 @@ description: How to delete your Recibo account, from the app or by email, and wh
 
 # Delete your Recibo account
 
-Last updated: 2026-10-26
+Last updated: 2026-11-29
 
-This page explains how to delete your account in **Recibo**, the Android receipt-based expense tracking app developed by T.Dev. *Une version française suit la version anglaise.*
+This page explains how to delete your account in **Recibo**, the Android receipt-based expense tracking app developed by T.Dev.
 
 ## 1. Delete from the app
 
@@ -21,7 +21,7 @@ The deletion is immediate. If it fails (no network, server error), nothing is de
 
 ## 2. Delete without the app
 
-Send an email to [talbidev@gmail.com](mailto:talbidev@gmail.com?subject=Recibo%20account%20deletion):
+Send an email to [privacy@tdevapps.com](mailto:privacy@tdevapps.com?subject=Recibo%20account%20deletion):
 
 - **from the email address of the Google account** you use to sign in to Recibo (so we can confirm the request comes from the account holder);
 - with the subject **Recibo account deletion**.
@@ -53,7 +53,4 @@ If you use Android backup, a copy of Recibo's local data may also exist in your 
 
 ## 6. Contact
 
-Questions: [talbidev@gmail.com](mailto:talbidev@gmail.com). See also the [Privacy Policy](https://talbidev.github.io/recibo-privacy/).
-
----
-
+Questions: [privacy@tdevapps.com](mailto:privacy@tdevapps.com). See also the [Privacy Policy](https://tdevapps.com/apps/recibo/privacy/).

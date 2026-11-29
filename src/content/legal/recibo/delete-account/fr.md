@@ -2,9 +2,9 @@
 title: Supprimer votre compte Recibo
 description: Comment supprimer votre compte Recibo, depuis l'application ou par e-mail, et ce qui est supprimé.
 ---
-# Supprimer votre compte Recibo (français)
+# Supprimer votre compte Recibo
 
-Dernière mise à jour : 2026-10-26
+Dernière mise à jour : 2026-11-29
 
 Cette page explique comment supprimer votre compte **Recibo**, l'application Android de suivi de dépenses à partir de reçus développée par T.Dev.
 
@@ -20,7 +20,7 @@ La suppression est immédiate. En cas d'échec (pas de réseau, erreur du serveu
 
 ## 2. Sans l'application
 
-Envoyez un e-mail à [talbidev@gmail.com](mailto:talbidev@gmail.com?subject=Recibo%20account%20deletion) :
+Envoyez un e-mail à [privacy@tdevapps.com](mailto:privacy@tdevapps.com?subject=Recibo%20account%20deletion) :
 
 - **depuis l'adresse e-mail du compte Google** avec lequel vous vous connectez à Recibo (pour que nous puissions vérifier que la demande vient du titulaire du compte) ;
 - avec l'objet **Recibo account deletion**.
@@ -52,4 +52,4 @@ Si vous utilisez la sauvegarde Android, une copie des données locales de Recibo
 
 ## 6. Contact
 
-Questions : [talbidev@gmail.com](mailto:talbidev@gmail.com). Voir aussi la [politique de confidentialité](https://talbidev.github.io/recibo-privacy/).
+Questions : [privacy@tdevapps.com](mailto:privacy@tdevapps.com). Voir aussi la [politique de confidentialité](https://tdevapps.com/fr/apps/recibo/privacy/).
