@@ -1,2 +1,7 @@
 # app-ads.txt : octets du dépôt servis tels quels (pas de conversion CRLF)
 public/app-ads.txt -text
+# Images de marque (tools/brand) : sources et sorties texte en LF, binaires intacts
+brand/monogram.svg text eol=lf
+public/favicon.svg text eol=lf
+*.png binary
+*.ttf binary

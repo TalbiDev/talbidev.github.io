@@ -1,0 +1,13 @@
+{
+  "name": "tdevapps-brand",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Générateur des images de marque du site (favicon, icône Apple, images Open Graph).",
+  "type": "module",
+  "scripts": {
+    "brand": "node brand.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
