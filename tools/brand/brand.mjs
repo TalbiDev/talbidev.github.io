@@ -25,7 +25,8 @@ const OUT = join(REPO, 'public');
 const FONT_FILES = ['Inter-Regular.ttf', 'Inter-SemiBold.ttf'].map((f) => join(BRAND, 'fonts', f));
 const FAMILY = 'Inter';
 
-const BACKGROUND = '#46596B';
+const BACKGROUND = '#46596B'; // tuile du monogramme, fond de og-recibo
+const OG_DEFAULT_BG = '#2F4253'; // fond de og-default
 const TITLE_COLOR = '#FFFFFF';
 const TAGLINE_COLOR = '#DCE3EA';
 const OG = { w: 1200, h: 630, margin: 64 };
@@ -120,9 +121,9 @@ const contrast = (a, b) => {
   return (l1 + 0.05) / (l2 + 0.05);
 };
 for (const c of [TITLE_COLOR, TAGLINE_COLOR]) {
-  const ratio = contrast(c, BACKGROUND);
-  if (ratio < 4.5) throw new Error(`Contraste insuffisant : ${c} sur ${BACKGROUND}`);
-  console.log(`Contraste ${c} sur ${BACKGROUND} : ${ratio.toFixed(2)}:1`);
+  const ratio = contrast(c, OG_DEFAULT_BG);
+  if (ratio < 4.5) throw new Error(`Contraste insuffisant : ${c} sur ${OG_DEFAULT_BG}`);
+  console.log(`Contraste ${c} sur ${OG_DEFAULT_BG} : ${ratio.toFixed(2)}:1`);
 }
 
 // --- Sorties ------------------------------------------------------------------------------------
@@ -167,20 +168,21 @@ for (const [n, el] of [['titre', titleEl], ['accroche', tagEl]]) {
   console.log(`og-default : ${n} x ${b.left.toFixed(0)}–${b.right.toFixed(0)}, y ${b.top.toFixed(0)}–${b.bottom.toFixed(0)}`);
 }
 const ogDefault = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG.w}" height="${OG.h}" viewBox="0 0 ${OG.w} ${OG.h}">
-  <rect width="${OG.w}" height="${OG.h}" fill="${BACKGROUND}"/>
+  <rect width="${OG.w}" height="${OG.h}" fill="${OG_DEFAULT_BG}"/>
   <svg x="${monoX}" y="${monoY}" width="${MONO}" height="${MONO}" viewBox="0 0 64 64">${monogramInner(monogram)}</svg>
   ${titleEl}
   ${tagEl}
 </svg>`;
 render('og-default.png', ogDefault, OG.w, OG.h, { alpha: false });
 
-// og-recibo-{en,fr} : image de présentation à sa taille d'origine (1:1, sans mise à l'échelle), centrée.
+// og-recibo-{en,fr} : image de présentation à sa taille d'origine (1:1, sans mise à l'échelle), centrée
+// horizontalement et calée en bas (le téléphone déborde par le bas de l'image d'origine).
 for (const lang of ['en', 'fr']) {
   const src = readFileSync(join(BRAND, 'recibo', `feature-graphic-${lang}.png`));
   const { width, height } = pngSize(src);
   if (width > OG.w || height > OG.h) throw new Error(`feature-graphic-${lang} : ${width}×${height} plus grande que ${OG.w}×${OG.h}`);
   const x = (OG.w - width) / 2;
-  const y = (OG.h - height) / 2;
+  const y = OG.h - height;
   if (!Number.isInteger(x) || !Number.isInteger(y)) throw new Error(`feature-graphic-${lang} : décalage non entier (${x}, ${y})`);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OG.w}" height="${OG.h}" viewBox="0 0 ${OG.w} ${OG.h}">
   <rect width="${OG.w}" height="${OG.h}" fill="${BACKGROUND}"/>

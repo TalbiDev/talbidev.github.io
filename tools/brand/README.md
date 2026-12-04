@@ -28,7 +28,7 @@ Le moteur de rendu `@resvg/resvg-js` est épinglé en version exacte (2.6.2, `pa
 | `favicon.svg` | vectoriel | monogramme, fond arrondi (octets de `monogram.svg`) |
 | `favicon-32.png` | 32×32 | monogramme, fond arrondi (RGBA) |
 | `apple-touch-icon.png` | 180×180 | monogramme, fond carré plein (RGB, sans transparence) |
-| `og-default.png` | 1200×630 | monogramme, « T.Dev », « Android apps · tdevapps.com » |
-| `og-recibo-{en,fr}.png` | 1200×630 | image de présentation Recibo à l'échelle 1:1, centrée |
+| `og-default.png` | 1200×630 | fond #2F4253, monogramme (tuile #46596B), « T.Dev », « Android apps · tdevapps.com » |
+| `og-recibo-{en,fr}.png` | 1200×630 | image de présentation Recibo à l'échelle 1:1, centrée en largeur, calée en bas |
 
 Règle : aucun octet de ces sorties ne change sans changement d'une entrée ou du générateur.
