@@ -28,8 +28,14 @@ const ui = UI[locale];
 const legalLocale: Locale = app.data.legalLanguages.includes(locale) ? locale : DEFAULT_LOCALE;
 const legalSuffix = legalLocale === locale ? '' : ui.legalInEnglish;
 const blocks = fullDescription.split('\n\n');
+// Image Open Graph propre à l'app (2b-4-1) : Recibo en fr pour fr, en anglais pour en, es et pt ;
+// toute autre app garde l'image par défaut de Base.
+const OG_IMAGES: Record<string, (l: Locale) => string> = {
+  recibo: (l) => (l === 'fr' ? '/og-recibo-fr.png' : '/og-recibo-en.png'),
+};
+const ogImage = OG_IMAGES[slug]?.(locale);
 ---
-<Base title={title} description={shortDescription} locale={locale} path={`/apps/${slug}/`} locales={app.data.languages}>
+<Base title={title} description={shortDescription} locale={locale} path={`/apps/${slug}/`} locales={app.data.languages} ogImage={ogImage}>
   <h1>{title}</h1>
   <p><strong>{shortDescription}</strong></p>
   <p><a href={app.data.playUrl}>{ui.getOnPlay}</a></p>

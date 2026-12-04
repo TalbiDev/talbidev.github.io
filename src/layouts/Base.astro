@@ -17,9 +17,17 @@ interface Props {
   path: string;
   /** Langues dans lesquelles cette page existe (doit contenir `en`, cible de x-default). */
   locales: readonly Locale[];
+  /** Image Open Graph, chemin local 1200×630 dans public/ (2b-4-1) ; défaut /og-default.png. */
+  ogImage?: string;
 }
 
-const { title, description, locale, path, locales } = Astro.props;
+/** og:locale de chaque langue du site. */
+const OG_LOCALES: Record<Locale, string> = { en: 'en_US', fr: 'fr_FR', es: 'es_ES', pt: 'pt_BR' };
+
+const { title, description, locale, path, locales, ogImage = '/og-default.png' } = Astro.props;
+if (!ogImage.startsWith('/') || ogImage.startsWith('//')) {
+  throw new Error(`Page ${path} : ogImage doit être un chemin local (/…), reçu ${ogImage}.`);
+}
 const available = sortLocales(locales);
 if (!available.includes(DEFAULT_LOCALE)) {
   throw new Error(`Page ${path} sans version anglaise : x-default impossible.`);
@@ -41,6 +49,20 @@ const homeLocale: Locale = SITE_LOCALES.includes(locale) ? locale : DEFAULT_LOCA
     <link rel="canonical" href={abs(locale)} />
     {available.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
     <link rel="alternate" hreflang="x-default" href={abs(DEFAULT_LOCALE)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(locale)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="T.Dev" />
+    <meta property="og:locale" content={OG_LOCALES[locale]} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <style is:global>
       /* Style Ardoise minimal (plan 6e, décision 18) : rôles de la palette Ardoise de Recibo
          (source #46596B, tertiaire ambre #8B5000), valeurs de core/designsystem/theme/Color.kt. */
